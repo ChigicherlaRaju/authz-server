@@ -1,0 +1,92 @@
+server:
+  port: 9000
+
+logging:
+  level:
+    '[org.springframework.security]': trace
+
+
+spring:
+  application:
+    name: authz-server
+  security:
+    user:
+      name: "user"
+      password: "password"
+      roles:
+        - "USER"
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          oidc-client:
+            registration:
+              client-id: "oidc-client"
+              client-secret: "{noop}oidc-secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+                - "client_credentials"
+              redirect-uris:
+                - "http://localhost:8080/login/oauth2/code/oidc-client"
+              post-logout-redirect-uris:
+                - "http://localhost:8080/"
+              scopes:
+                - "openid"
+                - "profile"
+          login-client:
+            registration:
+              client-id: "login-client"
+              client-secret: "{noop}login-secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://localhost:8080/login/oauth2/code/login-client"
+                - "http://localhost:8080/authorized"
+              scopes:
+                - "openid"
+                - "profile"
+                - "message:read"
+                - "message:write"
+            require-authorization-consent: true
+          login-client-with-messaging:
+            registration:
+              client-id: "login-client-with-messaging"
+              client-secret: "{noop}with-messages"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://localhost:8080/login/oauth2/code/login-client-with-messaging"
+                - "http://localhost:8080/authorized"
+              scopes:
+                - "openid"
+                - "profile"
+                - "message:read"
+                - "message:write"
+            require-authorization-consent: true
+          messaging-client:
+            registration:
+              client-id: "messaging-client"
+              client-secret: "{noop}messaging-secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+                - "client_credentials"
+              redirect-uris:
+                - "http://localhost:8080/authorized"
+              scopes:
+                - "message:read"
+                - "message:write"
+            require-authorization-consent: true
+
+# Application specific properties
